@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+
+# Client material and derived indexes never enter version control.
+matters/*
+!matters/.gitkeep
+corpus/*.db
+corpus/*.db-wal
+corpus/*.db-shm
+data/
+
+# Generated evaluation output (keep the fixtures, not the runs).
+eval/results/*.json
+eval/results/*.md
+
+# Local run logs
+.*.log
+*.log
+!eval/results/*.log
+
+# Python test cache (pytest writes it next to the package).
+.pytest_cache/
