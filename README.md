@@ -224,6 +224,74 @@ Verdict: this is the near-miss fix that works on negatives, at a measured answer
 and latency cost. It is wired, off by default, and documented here rather than
 shipped on by default.
 
+### Answer evaluation: what the pipeline actually returns
+
+`retrieval_eval.py` asks whether the right section is *found*. A user never sees
+that; they see a citation or an abstain. `eval/ask_eval.py` runs all 87 golden
+questions through `ask()` — floor, fusion, the locator call, quote verification
+— and scores the outcome:
+
+```bash
+make eval-ask VERBOSE=--verbose ARGS="--json eval/results/ask_strict.json"
+make eval-ask ARGS="--judge"      # passage judge on, three model calls more per row
+```
+
+An answerable question is **correct** when the cited section is the expected one,
+**wrong** when it cites a different section (a confident false answer), and
+**abstained** when it returns no citation at all. A negative (off-topic or
+near-miss) is **refused** when it abstains and **false** when it answers. Same
+bootstrap interval and dev/holdout split as the retrieval table, so the two read
+together.
+
+Measured on the committed corpus with `qwen3:4b`, default policy (floor 0.60,
+judge off), 2026-12-07:
+
+| outcome | n | rate | 95% interval |
+| --- | --- | --- | --- |
+| answerable — **correct citation** | 44/66 | **0.667** | [0.545, 0.773] |
+| answerable — wrong section | 17/66 | 0.258 | [0.152, 0.364] |
+| answerable — abstained | 5/66 | 0.076 | [0.015, 0.152] |
+| negative — **refused** | 16/21 | 0.762 | [0.571, 0.905] |
+| negative — false answer | 5/21 | 0.238 | [0.095, 0.429] |
+| exact subsection (17 rows) | 7/17 | 0.412 | [0.176, 0.647] |
+
+dev: 40 questions, 0.725 correct, 3 false. holdout: 26 questions, 0.577 correct,
+2 false. Latency 20.0 s mean, 23.5 s median, 34.1 s max over 1,739 s of model
+time; 1,484 prompt characters mean (the instant `no-passages` abstains at 0.1 s
+are what pull the mean below the median). Every one of the 66 answers carried a
+verified quote — 34 verbatim, 32 whitespace-only, because the clause text
+contains hard line breaks and a correct phrase rarely matches byte for byte.
+
+Four numbers explain the distance from recall@3 0.788 to correctness 0.667:
+
+- **Retrieval, not the model, causes most wrong answers.** In 12 of the 17 the
+expected section was never among the three passages shown; those are the recall
+failures already counted above. The other 5 are selection errors where the right
+clause was in the prompt and the model cited a neighbour: g21 (culture) cited
+s 31 with s 30 shown, g22 (religious schools) cited s 29 with s 31 shown, g38
+(Assembly term) cited s 51 with s 49 shown, g42 (provincial lawmaking) cited
+s 116 with s 104 shown, g49 (declaring an Act invalid) cited s 80 with s 172
+shown.
+- **7 of the 17 are adjacent clauses of the right route** — s 31 for s 30, s 49
+for s 50, s 88 for s 89, s 148 for s 146, s 208 for s 206 — which a section
+grader counts as wrong and a lawyer might not.
+- **The guard rails hold: nothing is invented.** The 5 abstains are 1
+`no-passages` (g52, the audited question discussed above), 2 `unknown-locator`
+(the model named a chunk id it was not shown: g06, g23) and 2 `unverified` (the
+phrase it quoted was not in the passage: g29, g59). No path returns unquoted
+prose.
+- **The false answers are the near-miss problem, unchanged.** 11 of the 12
+off-topic questions are refused; the one that is not (x12, liquor licence,
+cited s 122) and 4 of the 9 near-misses (n01 minimum age to marry → s 28, n03
+appeal deadline → s 35, n06 punishment for contempt → s 177, n07 voter
+registration deadline → s 74) are answered at cosines the floor cannot separate.
+That is the ceiling the retrieval table reports as near-miss 0.222; the ask path
+inherits it rather than adding to it.
+
+Not measured yet: the passage judge at ask level (`--judge`). Its retrieval
+behaviour is the fourth row of the table above; what it does to these five false
+answers is the obvious next run.
+
 ### Client matters
 
 Client material gets its own database per matter, encrypted at rest and read
