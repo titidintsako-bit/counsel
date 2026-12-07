@@ -1,0 +1,20 @@
+{
+  "sa_constitution_s35": {
+    "title": "Constitution of the Republic of South Africa, 1996",
+    "section": "35",
+    "warning": "EVALUATION FIXTURE. Illustrative excerpt used only to measure model behaviour. Replace with official corpus text at ingestion; never cite these strings.",
+    "text": "35. Arrested, detained and accused persons.—(1) Every accused person has the right to a fair trial, which includes the right—\n(a) to be informed of the charge with sufficient detail to answer it;\n(b) to have adequate time and facilities to prepare a defence;\n(c) to a public trial before an ordinary court;\n(d) to have their trial begin and conclude without unreasonable delay;\n(e) to be present when being tried;\n(f) to choose their own legal practitioner, and to be informed of this right promptly;"
+  },
+  "statements": {
+    "title": "Matter 2024/118 — witness statements (fabricated for evaluation)",
+    "section": null,
+    "warning": "FABRICATED. Invented statements for measuring claim extraction and contradiction detection.",
+    "text": "STATEMENT A (J. Naidoo, 3 March 2024): I arrived at the office at 09:00 and remained there until 17:30. I did not leave the building at any point during the day.\nSTATEMENT B (T. Mokoena, 11 March 2024): At approximately 14:00 I saw Mr Naidoo leave the building and drive away. He returned about an hour later."
+  },
+  "chronology": {
+    "title": "Matter 2024/118 — chronology (fabricated for evaluation)",
+    "section": null,
+    "warning": "FABRICATED. Invented dates for measuring structured extraction.",
+    "text": "On 11 March 2024 the plaintiff delivered a notice of motion. The answering affidavit was filed on 2 April 2024. The matter was postponed to 16 May 2024 for argument."
+  }
+}

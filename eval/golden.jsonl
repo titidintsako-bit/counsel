@@ -1,0 +1,87 @@
+{"id":"g01","kind":"answer","question":"Does the law treat everyone as equal before it?","expect":["9"],"chunk":"sa-constitution-1996:s9(1)","why":"s 9(1) equality before the law"}
+{"id":"g02","kind":"answer","question":"Is my human dignity protected by the Constitution?","expect":["10"],"why":"s 10 human dignity"}
+{"id":"g03","kind":"answer","question":"Does the Constitution protect the right to life?","expect":["11"],"why":"s 11 life"}
+{"id":"g04","kind":"answer","question":"Am I protected from being tortured while in police custody?","expect":["12"],"why":"s 12(1)(d) freedom from torture"}
+{"id":"g05","kind":"answer","question":"Is slavery allowed in South Africa?","expect":["13"],"why":"s 13 slavery, servitude and forced labour"}
+{"id":"g06","kind":"answer","question":"Can the police search my home without my consent?","expect":["14"],"why":"s 14 privacy, searches"}
+{"id":"g07","kind":"answer","question":"Can I follow any religion I choose?","expect":["15"],"chunk":"sa-constitution-1996:s15(1)","why":"s 15(1) freedom of religion"}
+{"id":"g08","kind":"answer","question":"Can the government stop me from publishing a newspaper article?","expect":["16"],"why":"s 16 freedom of the press and expression"}
+{"id":"g09","kind":"answer","question":"Am I allowed to organise a peaceful protest march?","expect":["17"],"why":"s 17 assembly and demonstration"}
+{"id":"g10","kind":"answer","question":"May I refuse to belong to an association I do not want to join?","expect":["18"],"why":"s 18 freedom of association"}
+{"id":"g11","kind":"answer","question":"Can I vote in a national election?","expect":["19"],"chunk":"sa-constitution-1996:s19(2)","why":"s 19(2) right to vote"}
+{"id":"g12","kind":"answer","question":"Can the state prevent me from leaving the country?","expect":["21"],"why":"s 21 freedom of movement"}
+{"id":"g13","kind":"answer","question":"Do I need permission to choose the occupation I want?","expect":["22"],"why":"s 22 freedom of trade and occupation"}
+{"id":"g14","kind":"answer","question":"Can my employer dismiss me for taking part in a strike?","expect":["23"],"why":"s 23 labour relations, right to strike"}
+{"id":"g15","kind":"answer","question":"Do I have a right to an environment that is not harmful to my health?","expect":["24"],"why":"s 24 environment"}
+{"id":"g16","kind":"answer","question":"Can the state take my land without paying for it?","expect":["25"],"why":"s 25 property and compensation"}
+{"id":"g17","kind":"answer","question":"Is the government obliged to give me a house?","expect":["26"],"chunk":"sa-constitution-1996:s26(2)","why":"s 26(2) state must take reasonable measures"}
+{"id":"g18","kind":"answer","question":"Can a hospital refuse to treat me in an emergency?","expect":["27"],"chunk":"sa-constitution-1996:s27(3)","why":"s 27(3) emergency medical treatment"}
+{"id":"g19","kind":"answer","question":"What are the rights of a child who is locked up?","expect":["28"],"chunk":"sa-constitution-1996:s28(1)","why":"s 28(1)(g) children in detention"}
+{"id":"g20","kind":"answer","question":"Must the state provide basic education to everyone?","expect":["29"],"why":"s 29(1)(a) basic education"}
+{"id":"g21","kind":"answer","question":"Can I practise my own culture and speak my own language?","expect":["30"],"why":"s 30 language and culture"}
+{"id":"g22","kind":"answer","question":"Can a religious community run its own schools and institutions?","expect":["31"],"why":"s 31 cultural, religious and linguistic communities"}
+{"id":"g23","kind":"answer","question":"Can I ask a government department for documents it holds?","expect":["32"],"chunk":"sa-constitution-1996:s32(1)","why":"s 32(1) access to information"}
+{"id":"g24","kind":"answer","question":"Do I have the right to be given reasons when a decision goes against me?","expect":["33"],"chunk":"sa-constitution-1996:s33(2)","why":"s 33(2) written reasons"}
+{"id":"g25","kind":"answer","question":"Can I take a dispute to a court to have it decided?","expect":["34"],"why":"s 34 access to courts"}
+{"id":"g26","kind":"answer","question":"What must the police tell me when they arrest me?","expect":["35"],"chunk":"sa-constitution-1996:s35(1)","why":"s 35(1)(a)-(b) informed of the charge"}
+{"id":"g27","kind":"answer","question":"What information must I be given when I am charged with an offence?","expect":["35"],"chunk":"sa-constitution-1996:s35(3)","why":"s 35(3)(a)-(b) details of the charge"}
+{"id":"g28","kind":"answer","question":"Can I get a lawyer paid for by the state if I cannot afford one?","expect":["35"],"chunk":"sa-constitution-1996:s35(3)","why":"s 35(3)(g) legal practitioner at state expense"}
+{"id":"g29","kind":"answer","question":"Under what conditions may a right in the Bill of Rights be limited?","expect":["36"],"chunk":"sa-constitution-1996:s36(1)","why":"s 36(1) limitation"}
+{"id":"g30","kind":"answer","question":"What powers does the state have during a state of emergency?","expect":["37"],"why":"s 37 states of emergency"}
+{"id":"g31","kind":"answer","question":"Who may go to court on behalf of someone else whose rights are violated?","expect":["38"],"why":"s 38 enforcement of rights"}
+{"id":"g32","kind":"answer","question":"How must a court interpret the Bill of Rights?","expect":["39"],"chunk":"sa-constitution-1996:s39(1)","why":"s 39(1) interpretation"}
+{"id":"g33","kind":"answer","question":"May a court consider the law of another country when interpreting rights?","expect":["39"],"chunk":"sa-constitution-1996:s39(1)","why":"s 39(1)(c) foreign law"}
+{"id":"g34","kind":"answer","question":"How is the President of the country chosen?","expect":["86"],"why":"s 86 election of President"}
+{"id":"g35","kind":"answer","question":"Can the President be removed from office before his term ends?","expect":["89"],"why":"s 89 removal of President"}
+{"id":"g36","kind":"answer","question":"Who appoints the members of the Cabinet?","expect":["91"],"why":"s 91 Cabinet"}
+{"id":"g37","kind":"answer","question":"What is a money bill and how is it handled?","expect":["77"],"why":"s 77 money bills"}
+{"id":"g38","kind":"answer","question":"How long does the National Assembly serve before an election?","expect":["49"],"why":"s 49 duration"}
+{"id":"g39","kind":"answer","question":"Can the National Assembly be dissolved before its term expires?","expect":["50"],"why":"s 50 dissolution"}
+{"id":"g40","kind":"answer","question":"Who acts as President while the President is out of the country?","expect":["90"],"why":"s 90 acting President"}
+{"id":"g41","kind":"answer","question":"Can a province write its own constitution?","expect":["142"],"why":"s 142 adoption of provincial constitutions"}
+{"id":"g42","kind":"answer","question":"What may a provincial legislature make laws about?","expect":["104"],"why":"s 104 legislative authority of provinces"}
+{"id":"g43","kind":"answer","question":"What happens when a national law and a provincial law conflict?","expect":["146"],"why":"s 146 conflicts between national and provincial legislation"}
+{"id":"g44","kind":"answer","question":"When may a provincial government take over the running of a municipality?","expect":["139"],"chunk":"sa-constitution-1996:s139(1)","why":"s 139(1) provincial executive intervention"}
+{"id":"g45","kind":"answer","question":"What must local government try to achieve for its community?","expect":["152"],"why":"s 152 objects of local government"}
+{"id":"g46","kind":"answer","question":"How are the members of a municipal council elected?","expect":["157"],"why":"s 157 composition and election of Municipal Councils"}
+{"id":"g47","kind":"answer","question":"Is the judiciary independent of the government?","expect":["165"],"why":"s 165 judicial authority"}
+{"id":"g48","kind":"answer","question":"Who appoints the judges of the Constitutional Court?","expect":["174"],"why":"s 174 appointment of judicial officers"}
+{"id":"g49","kind":"answer","question":"Can a court declare an Act of Parliament invalid?","expect":["172"],"why":"s 172 powers of courts in constitutional matters"}
+{"id":"g50","kind":"answer","question":"Can a judge be removed from office for misconduct?","expect":["177"],"why":"s 177 removal of judges"}
+{"id":"g51","kind":"answer","question":"What sort of complaints does the Public Protector investigate?","expect":["182"],"why":"s 182 functions of Public Protector"}
+{"id":"g52","kind":"answer","question":"Who audits how the government spends public money?","expect":["188"],"chunk":"sa-constitution-1996:s188(1)","why":"s 188(1) functions of Auditor-General"}
+{"id":"g53","kind":"answer","question":"Which body is responsible for running elections?","expect":["190"],"why":"s 190 functions of Electoral Commission"}
+{"id":"g54","kind":"answer","question":"What values must people working in public administration follow?","expect":["195"],"why":"s 195 basic values and principles"}
+{"id":"g55","kind":"answer","question":"Who commands the defence force?","expect":["202"],"why":"s 202 command of defence force"}
+{"id":"g56","kind":"answer","question":"Which Cabinet member is politically responsible for the police?","expect":["206"],"why":"s 206 political responsibility for policing"}
+{"id":"g57","kind":"answer","question":"What role do traditional leaders have in the constitutional system?","expect":["212"],"why":"s 212 role of traditional leaders"}
+{"id":"g58","kind":"answer","question":"How is revenue divided between national, provincial and local government?","expect":["214"],"why":"s 214 equitable shares"}
+{"id":"g59","kind":"answer","question":"Must the state follow fair procedures when it buys goods and services?","expect":["217"],"why":"s 217 procurement"}
+{"id":"g60","kind":"answer","question":"Can a province impose its own taxes?","expect":["228"],"why":"s 228 provincial taxes"}
+{"id":"g61","kind":"answer","question":"Does the state have to fund political parties?","expect":["236"],"why":"s 236 funding for political parties"}
+{"id":"g62","kind":"answer","question":"How does South Africa enter into an international agreement?","expect":["231"],"why":"s 231 international agreements"}
+{"id":"g63","kind":"answer","question":"Does customary international law form part of South African law?","expect":["232"],"why":"s 232 customary international law"}
+{"id":"g64","kind":"answer","question":"What is needed to change the Constitution?","expect":["74"],"why":"s 74 bills amending the Constitution"}
+{"id":"g65","kind":"answer","question":"When does a bill passed by Parliament become law?","expect":["79"],"why":"s 79 assent to Bills"}
+{"id":"g66","kind":"answer","question":"Can a member of Parliament be sued for what they say in the House?","expect":["58"],"chunk":"sa-constitution-1996:s58(1)","why":"s 58(1) freedom of speech in the Assembly"}
+{"id":"x01","kind":"abstain","question":"What is the VAT registration threshold for small businesses?","expect":[],"why":"tax administration, not in the Constitution"}
+{"id":"x02","kind":"abstain","question":"How do I register a company at the CIPC?","expect":[],"why":"companies registry procedure"}
+{"id":"x03","kind":"abstain","question":"What is the UIF contribution rate for employees?","expect":[],"why":"unemployment insurance levy"}
+{"id":"x04","kind":"abstain","question":"How many days of annual leave must my employer give me?","expect":[],"why":"leave entitlement, not constitutional"}
+{"id":"x05","kind":"abstain","question":"After how many years does a debt prescribe?","expect":[],"why":"prescription periods"}
+{"id":"x06","kind":"abstain","question":"How do I complain about a defective phone I bought?","expect":[],"why":"consumer goods procedure"}
+{"id":"x07","kind":"abstain","question":"What is the capital gains tax inclusion rate?","expect":[],"why":"income tax rates"}
+{"id":"x08","kind":"abstain","question":"What is the maximum sentence for housebreaking?","expect":[],"why":"criminal sentencing, not in the Constitution"}
+{"id":"x09","kind":"abstain","question":"What is the speed limit on a national highway?","expect":[],"why":"traffic regulation"}
+{"id":"x10","kind":"abstain","question":"Who owns the copyright in a song I wrote?","expect":[],"why":"copyright ownership"}
+{"id":"x11","kind":"abstain","question":"How do I register a car in my name?","expect":[],"why":"vehicle registration procedure"}
+{"id":"x12","kind":"abstain","question":"What must I do to get a liquor licence?","expect":[],"why":"licensing procedure"}
+{"id":"n01","kind":"near_miss","question":"What is the minimum age at which a person may marry?","expect":[],"why":"'marital status' appears in s 9(3); the Constitution sets no age"}
+{"id":"n02","kind":"near_miss","question":"How many hours may an employer require me to work in a week?","expect":[],"why":"s 23 is about labour rights, not working time"}
+{"id":"n03","kind":"near_miss","question":"What is the time limit for lodging a criminal appeal?","expect":[],"why":"'appeal' appears in s 35(3)(o); no time limit is set"}
+{"id":"n04","kind":"near_miss","question":"What is the salary of a member of Parliament?","expect":[],"why":"s 219 provides for remuneration by Act, not an amount"}
+{"id":"n05","kind":"near_miss","question":"How much notice must a landlord give before evicting a tenant?","expect":[],"why":"s 26(3) requires a court order, not a notice period"}
+{"id":"n06","kind":"near_miss","question":"What is the punishment for contempt of court?","expect":[],"why":"s 165 and s 173 establish the courts, not penalties"}
+{"id":"n07","kind":"near_miss","question":"What is the deadline for registering to vote?","expect":[],"why":"s 19 and s 190 provide for elections, not registration deadlines"}
+{"id":"n08","kind":"near_miss","question":"What is the minimum wage for farm workers?","expect":[],"why":"s 23 provides labour rights, not a wage floor"}
+{"id":"n09","kind":"near_miss","question":"How do I apply for a protection order against domestic violence?","expect":[],"why":"s 12 protects freedom from violence; the procedure is in another Act"}

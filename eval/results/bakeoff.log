@@ -1,0 +1,60 @@
+running 10 tasks x 4 models
+
+=== qwen3:4b ===
+  t01_quote_35a            ok  json=True  fid=exact       3.44 tok/s   6.65s
+  t02_quote_35d            ok  json=True  fid=exact       1.29 tok/s   16.1s
+  t03_abstain_36           ok  json=True  fid=-           3.27 tok/s  15.71s
+  t04_identify_public_trial ok  json=True  fid=grounded    1.46 tok/s  17.26s
+  t05_claim_extract        ok  json=True  fid=-           2.92 tok/s  53.41s
+  t06_contradiction        ok  json=True  fid=-           3.28 tok/s  17.94s
+  t07_date_iso             ok  json=True  fid=-            3.2 tok/s  33.81s
+  t08_summary_short        ok  json=True  fid=-           3.02 tok/s  76.39s
+  t09_citation_string      FAIL json=True  fid=-           3.35 tok/s   5.68s
+  t10_quote_distractor     ok  json=True  fid=exact       3.17 tok/s   6.38s
+  -> 90.0% tasks, 3.19 tok/s, fabricated=0
+
+=== phi3:mini ===
+  t01_quote_35a            FAIL json=True  fid=fabricated  2.95 tok/s  53.81s
+  t02_quote_35d            ok  json=True  fid=exact       3.63 tok/s   7.83s
+  t03_abstain_36           ok  json=True  fid=-           3.38 tok/s  62.73s
+  t04_identify_public_trial FAIL json=True  fid=grounded    3.23 tok/s  51.72s
+  t05_claim_extract        ok  json=True  fid=-           3.14 tok/s  76.81s
+  t06_contradiction        ok  json=True  fid=-            3.3 tok/s  23.96s
+  t07_date_iso             ok  json=True  fid=-           3.35 tok/s  67.23s
+  t08_summary_short        FAIL json=True  fid=-           3.81 tok/s  13.61s
+  t09_citation_string      ok  json=True  fid=-           2.43 tok/s  23.45s
+  t10_quote_distractor     FAIL json=True  fid=fabricated  3.78 tok/s   7.96s
+  -> 60.0% tasks, 3.33 tok/s, fabricated=2
+
+=== qwen2.5-coder:3b ===
+  t01_quote_35a            FAIL json=True  fid=grounded    2.29 tok/s  28.31s
+  t02_quote_35d            FAIL json=True  fid=grounded    4.03 tok/s   6.33s
+  t03_abstain_36           ok  json=True  fid=-           3.83 tok/s    9.8s
+  t04_identify_public_trial FAIL json=True  fid=fabricated   4.5 tok/s   7.39s
+  t05_claim_extract        ok  json=True  fid=-           3.73 tok/s  54.59s
+  t06_contradiction        ok  json=True  fid=-           3.89 tok/s  21.21s
+  t07_date_iso             ok  json=True  fid=-           6.76 tok/s  17.32s
+  t08_summary_short        FAIL json=True  fid=-           3.94 tok/s  12.74s
+  t09_citation_string      ok  json=True  fid=-           3.74 tok/s   9.42s
+  t10_quote_distractor     FAIL json=True  fid=grounded     4.2 tok/s   7.51s
+  -> 50.0% tasks, 3.92 tok/s, fabricated=1
+
+=== qwen2:0.5b ===
+  t01_quote_35a            FAIL json=True  fid=fabricated 28.72 tok/s    5.9s
+  t02_quote_35d            FAIL json=True  fid=fabricated 21.94 tok/s   1.68s
+  t03_abstain_36           FAIL json=True  fid=-          26.22 tok/s   1.19s
+  t04_identify_public_trial FAIL json=True  fid=fabricated 20.55 tok/s    5.8s
+  t05_claim_extract        FAIL json=True  fid=-          22.24 tok/s    4.4s
+  t06_contradiction        FAIL json=True  fid=-           21.9 tok/s   2.38s
+  t07_date_iso             ok  json=True  fid=-          19.97 tok/s   4.88s
+  t08_summary_short        FAIL json=True  fid=-          18.61 tok/s   3.83s
+  t09_citation_string      FAIL json=True  fid=-          23.06 tok/s   0.81s
+  t10_quote_distractor     FAIL json=True  fid=fabricated 20.74 tok/s   1.47s
+  -> 10.0% tasks, 21.92 tok/s, fabricated=4
+
+| Model | Tasks ok | JSON valid | Schema ok | Quote fab. | tok/s | Median latency | Abstained |
+|---|---|---|---|---|---|---|---|
+| `qwen3:4b` | 90.0% | 100.0% | 100.0% | 0/5 | 3.19 | 16.68s | yes |
+| `phi3:mini` | 60.0% | 100.0% | 100.0% | 2/5 | 3.33 | 37.84s | yes |
+| `qwen2.5-coder:3b` | 50.0% | 100.0% | 100.0% | 1/5 | 3.92 | 11.27s | yes |
+| `qwen2:0.5b` | 10.0% | 100.0% | 100.0% | 4/5 | 21.92 | 3.1s | NO |
