@@ -398,11 +398,21 @@ def test_a_pdf_document_is_extracted_without_a_plaintext_file(
     )
 
     assert ingested.status_code == 201
-    assert ingested.json()["document"]["title"] == "lease.pdf"
+    # The title is what a quote is cited to, so it reads as a document name
+    # rather than as the file it arrived in.
+    assert ingested.json()["document"]["title"] == "lease"
     assert ingested.json()["document"]["chunks"] >= 1
     envelope = (tmp_path / "matters" / "alpha" / "matter.db").read_bytes()
     assert b"Project Bluebird" not in envelope
     assert list((tmp_path / "matters").rglob("*.txt")) == []
+
+
+def test_a_document_title_drops_only_the_pdf_extension() -> None:
+    assert server.document_title("Lease, 12 June 2026.pdf") == "Lease, 12 June 2026"
+    assert server.document_title("LEASE.PDF") == "LEASE"
+    assert server.document_title("  notice of motion  ") == "notice of motion"
+    assert server.document_title("draft.pdf.txt") == "draft.pdf.txt"
+    assert server.document_title(None) == ""
 
 
 def test_invalid_pdf_base64_is_a_client_error(client: TestClient) -> None:

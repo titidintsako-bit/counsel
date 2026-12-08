@@ -18,6 +18,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import sys
 import urllib.error
 from contextlib import asynccontextmanager
@@ -196,6 +197,21 @@ def actor_name(body: dict[str, Any]) -> str:
     if isinstance(value, str) and value.strip():
         return value.strip()[:64]
     return "local"
+
+
+_PDF_SUFFIX = re.compile(r"\.pdf$", re.IGNORECASE)
+
+
+def document_title(filename: str | None) -> str:
+    """A filename as a document title: the name, without its extension.
+
+    A matter document carries no section number, so its title *is* the citation
+    a quote is attributed to. `Lease, 12 June 2026.pdf` reads as a file on disk;
+    the citation should read as the document. Only a trailing `.pdf` goes: the
+    rest of the name is the practitioner's, including any other dots in it.
+    """
+    name = (filename or "").strip()
+    return _PDF_SUFFIX.sub("", name).strip()
 
 
 def body_passphrase(body: dict[str, Any]) -> str | None:
@@ -415,7 +431,9 @@ def create_app(cfg: Config | None = None) -> FastAPI:
                 return JSONResponse(
                     {"error": "text or pdf is required"}, status_code=400
                 )
-        title = str(body.get("title") or filename or "Untitled document")
+        title = (str(body.get("title") or "").strip()
+                 or document_title(filename)
+                 or "Untitled document")
         try:
             client = Ollama(cfg)
             result = matters.ingest_text(
