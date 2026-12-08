@@ -25,7 +25,7 @@ default, because each was measured and lost; their numbers are in this README.
 
 ```bash
 make venv && make ingest && make embed   # corpus -> chunks -> vectors (local model)
-make test                                # 127 tests, no model required
+make test                                # 130 tests, no model required
 make ask Q="what rights does a detained person have to a lawyer"
 ```
 
@@ -68,7 +68,7 @@ make venv          # create api/.venv (small: no rerank dependencies)
 make venv-rerank   # optional: add the ONNX cross-encoder (~25 MB) to that venv
 make ingest        # corpus text -> corpus/corpus.db (no model, no network)
 make embed         # chunk embeddings -> vectors table (local model, ~6 min)
-make test          # 127 unit tests, no model needed
+make test          # 130 unit tests, no model needed
 make bakeoff       # M0: tok/s, JSON validity, quote fidelity per local model
 ```
 

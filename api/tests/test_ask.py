@@ -32,7 +32,7 @@ from counsel.ask import (
 )
 from counsel.embed import embed_chunks
 from counsel.ingest import ingest_document
-from counsel.retrieve import MAX_PASSAGE_CHARS, Hit
+from counsel.retrieve import MAX_PASSAGE_CHARS, MIN_COSINE, Hit
 
 VOCAB = ("arrested", "detained", "silent", "practitioner", "right", "court")
 
@@ -370,3 +370,89 @@ def test_the_answer_endpoint_rejects_an_empty_question() -> None:
     client = TestClient(server.create_app())
     resp = client.post("/v1/ask", json={"question": "   "})
     assert resp.status_code == 400
+
+
+def test_an_abstain_reports_the_candidate_the_floor_rejected(conn) -> None:
+    # Shared vocabulary puts the best chunk at cosine ~0.41: above zero, below
+    # MIN_COSINE. That is exactly the case a bare "no passage answers this"
+    # cannot tell apart from a broken search, so the refusal names it.
+    answer = ask(conn, "arrested detained", fake_embed, lambda prompt: "{}")
+
+    assert answer.status == "abstain"
+    assert answer.reason == "no-passages"
+    assert answer.passages == ()
+    assert answer.floor == pytest.approx(MIN_COSINE)
+    assert answer.nearest is not None
+    assert 0.0 < answer.nearest.cosine < MIN_COSINE
+    assert answer.nearest.chunk_id in {"test-statute:s3(1)", "test-statute:s3(2)"}
+    # Reported, never offered: the body stays the refusal itself.
+    assert "nearest" not in answer.answer.lower()
+
+    body = answer.as_dict()
+    assert body["status"] == "abstain"
+    assert body["floor"] == pytest.approx(MIN_COSINE)
+    assert body["nearest"]["chunk_id"] == answer.nearest.chunk_id
+    assert body["nearest"]["cosine"] == answer.nearest.cosine
+    assert body["nearest"]["text"]
+
+
+def test_an_answered_passage_carries_the_whole_stored_chunk(conn) -> None:
+    phrase = "Everyone who is detained has the right to consult a legal practitioner."
+    answer = ask(conn, "detained practitioner", fake_embed,
+                 answering("test-statute:s3(2)", phrase))
+
+    assert answer.status == "answered"
+    passage = next(p for p in answer.passages if p.chunk_id == "test-statute:s3(2)")
+    stored = conn.execute("SELECT text FROM chunks WHERE id = ?",
+                          ("test-statute:s3(2)",)).fetchone()[0]
+
+    assert passage.text in stored
+    assert passage.chunk_text == stored
+
+    body = answer.as_dict()
+    shipped = next(p for p in body["passages"] if p["chunk_id"] == "test-statute:s3(2)")
+    assert shipped["full_text"] == stored
+    # An answer has nothing to explain, so the abstain fields stay empty.
+    assert body["nearest"] is None
+
+
+LONG_META = {
+    "doc_id": "long-statute",
+    "title": "Long Statute",
+    "citation": "Long Statute, 1996",
+    "doc_type": "act",
+    "year": 1996,
+    "source_path": "corpus/text/long-statute.txt",
+    "corpus_version": "v1",
+    "licence_note": "test",
+    "pages": None,
+}
+
+LONG_CLAUSE = "Everyone who is detained has the right to consult a legal practitioner."
+
+
+def test_a_clipped_passage_still_carries_the_whole_chunk(conn) -> None:
+    # The prompt budget is why a passage is clipped to 450 characters; it is not
+    # a reason to hide the rest of the subsection from whoever checks the quote.
+    # Section 7 is only in this document, so the citation lookup finds this chunk
+    # rather than one of the fixture's; the parser accepts a gap because a
+    # consolidated act can lose a section to repeal.
+    text = ("Chapter 1\n\nShort\n\n1.   The Republic is one, sovereign state.\n\n"
+            "Long section\n\n7.   " + " ".join([LONG_CLAUSE] * 12))
+    ingest_document(conn, LONG_META, text,
+                    sha256=hashlib.sha256(text.encode()).hexdigest())
+    embed_chunks(conn, fake_embed)
+
+    answer = ask(conn, "section 7", fake_embed,
+                 answering("long-statute:s7", LONG_CLAUSE))
+
+    assert answer.status == "answered", answer.reason
+    passage = next(p for p in answer.passages if p.chunk_id == "long-statute:s7")
+    stored = conn.execute("SELECT text FROM chunks WHERE id = ?",
+                          ("long-statute:s7",)).fetchone()[0]
+
+    assert len(passage.text) <= MAX_PASSAGE_CHARS
+    assert len(passage.text) < len(stored)  # clipped for the prompt
+    assert passage.chunk_text == stored  # whole chunk for the reader
+    assert passage.text in stored
+    assert answer.citations[0].chunk_id == "long-statute:s7"
