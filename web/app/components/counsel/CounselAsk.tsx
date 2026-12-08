@@ -93,6 +93,20 @@ function AnswerCard({ turn }: { turn: Turn }) {
           No verified answer
         </p>
         <p className="mt-1 text-sm text-muted-foreground">{result.answer}</p>
+        {result.nearest ? (
+          <p className="mt-2 text-xs text-muted-foreground">
+            Closest passage:{" "}
+            <span className="text-foreground/80">{result.nearest.citation}</span>
+            {result.nearest.section
+              ? `, s ${result.nearest.section}${result.nearest.subsection ? `(${result.nearest.subsection})` : ""}`
+              : null}{" "}
+            at cosine {result.nearest.cosine.toFixed(3)}
+            {result.floor != null
+              ? `, below the ${result.floor.toFixed(2)} floor`
+              : null}
+            {" — "}a near miss, not an answer.
+          </p>
+        ) : null}
         <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
           <div className="flex gap-1">
             <dt>reason</dt>
@@ -121,6 +135,12 @@ function AnswerCard({ turn }: { turn: Turn }) {
   }
 
   const [citation] = result.citations;
+  // The whole subsection the quote was cut from. `passages` is what the model
+  // was shown; the full chunk is what a reader needs to check the quote in
+  // context, and it costs nothing to carry alongside.
+  const passage =
+    result.passages.find((candidate) => candidate.chunk_id === citation?.chunk_id) ??
+    result.passages[0];
   return (
     <figure className="rounded-lg border border-border bg-card px-4 py-3">
       <IconQuote className="size-4 text-muted-foreground" aria-hidden="true" />
@@ -155,6 +175,10 @@ function AnswerCard({ turn }: { turn: Turn }) {
               </div>
             ) : null}
             <div className="flex gap-1">
+              <dt>considered</dt>
+              <dd className="font-mono">{result.passages.length}</dd>
+            </div>
+            <div className="flex gap-1">
               <dt>prompt</dt>
               <dd className="font-mono">{result.prompt_chars} chars</dd>
             </div>
@@ -166,6 +190,20 @@ function AnswerCard({ turn }: { turn: Turn }) {
               </dd>
             </div>
           </dl>
+          {passage ? (
+            <details className="mt-3 border-t border-border pt-2">
+              <summary className="cursor-pointer text-xs text-muted-foreground">
+                Read the whole passage — {passage.full_text.trim().length.toLocaleString()}{" "}
+                characters
+              </summary>
+              <pre className="mt-2 max-h-64 overflow-y-auto whitespace-pre-wrap font-serif text-[13px] leading-relaxed text-foreground/90">
+                {passage.full_text.trim()}
+              </pre>
+              <p className="mt-1 text-xs text-muted-foreground">
+                The quote above is the verified slice; this is the rest of the same chunk.
+              </p>
+            </details>
+          ) : null}
         </>
       ) : null}
     </figure>

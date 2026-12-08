@@ -29,10 +29,13 @@ const citationSchema = z.object({
 
 const passageSchema = z.object({
   chunk_id: z.string(),
+  source: z.string(),
   citation: z.string(),
   section: z.string(),
   subsection: z.string().nullable(),
+  // The window the model was shown, and the whole stored chunk it was cut from.
   text: z.string(),
+  full_text: z.string(),
   cosine: z.number(),
 });
 
@@ -42,6 +45,10 @@ const answerSchema = z.object({
   reason: z.string().nullable(),
   citations: z.array(citationSchema),
   passages: z.array(passageSchema),
+  // On an abstain: the best candidate the relevance floor rejected, and the
+  // floor itself, so a refusal can be read rather than guessed at.
+  nearest: passageSchema.nullable(),
+  floor: z.number().nullable(),
   prompt_chars: z.number().int().nonnegative(),
   elapsed_s: z.number().nonnegative(),
 });
@@ -52,6 +59,21 @@ function text(value: unknown): string {
 
 function number(value: unknown): number {
   return typeof value === "number" && Number.isFinite(value) ? value : 0;
+}
+
+/** One passage, whether it was shown to the model or rejected by the floor. */
+function passage(value: unknown) {
+  const p = record(value);
+  return {
+    chunk_id: text(p.chunk_id),
+    source: text(p.source) || "corpus",
+    citation: text(p.citation),
+    section: text(p.section),
+    subsection: p.subsection == null ? null : text(p.subsection),
+    text: text(p.text),
+    full_text: text(p.full_text) || text(p.text),
+    cosine: number(p.cosine),
+  };
 }
 
 export default defineAction({
@@ -116,17 +138,9 @@ export default defineAction({
           verified: text(c.verified),
         };
       }),
-      passages: passages.map((passage) => {
-        const p = record(passage);
-        return {
-          chunk_id: text(p.chunk_id),
-          citation: text(p.citation),
-          section: text(p.section),
-          subsection: p.subsection == null ? null : text(p.subsection),
-          text: text(p.text),
-          cosine: number(p.cosine),
-        };
-      }),
+      passages: passages.map(passage),
+      nearest: raw.nearest == null ? null : passage(raw.nearest),
+      floor: typeof raw.floor === "number" ? raw.floor : null,
       prompt_chars: number(raw.prompt_chars),
       elapsed_s: number(raw.elapsed_s),
     });

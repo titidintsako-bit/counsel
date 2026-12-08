@@ -29,13 +29,14 @@ make test                                # 127 tests, no model required
 make ask Q="what rights does a detained person have to a lawyer"
 ```
 
-![Counsel answering with a verified s 35(2) quote, then abstaining on a question the corpus cannot answer](docs/media/ask-abstain.png)
+![Counsel answering with a verified s 35(2) quote and the whole subsection it was cut from, then abstaining with the near miss that did not clear the floor](docs/media/ask-abstain.png)
 
 An answer card carries the stored quote, its citation, how the phrase was verified,
-the byte offsets into the source, the chunk id, the prompt size and the latency.
-The second question is out of scope, so it abstains rather than answer from
-memory. A 30-second recording of that run is
-[docs/media/counsel-demo.mp4](docs/media/counsel-demo.mp4).
+the byte offsets into the source, the chunk id, how many passages were considered,
+the prompt size and the latency — and can be opened to the whole subsection the
+quote was cut from. The second question is out of scope, so it abstains rather
+than answer from memory, and says which passage came closest. A 33-second
+recording of that run is [docs/media/counsel-demo.mp4](docs/media/counsel-demo.mp4).
 
 The design goal is **cite, or abstain**: statutory text should be retrieved and sliced byte-exact from the ingested source and verified, never generated. See `docs/ARCHITECTURE.md` for the full plan and the measurements behind it (many of those pieces are not yet wired in).
 
@@ -412,6 +413,15 @@ so `char_start`/`char_end` in the response slice the source document exactly.
 Empty retrieval, a decline, an unparseable reply, an invented section or an
 unverifiable phrase all return `"status": "abstain"` with a `reason`, never
 prose. Three passages of at most 450 characters each bound the prompt.
+
+Each passage in the response carries the 450-character window the model was
+shown (`text`) *and* the whole stored chunk (`full_text`), because the prompt
+budget is a reason to clip what is asked, not a reason to hide the rest of the
+subsection from the person checking the quote: s 35(2) answers in one clause but
+runs to 1,118 characters across (a)–(f). An abstain also reports `nearest` and
+`floor` — the best candidate the cosine floor rejected and the threshold it
+missed — so "nothing here answers this" can be told apart from a broken search.
+It is never offered as an answer.
 
 ## Web app (agent-native)
 

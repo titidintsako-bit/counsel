@@ -107,6 +107,10 @@ class Hit:
     # (client material). Carried through to the answer so a citation always says
     # which side of the wall it was read from.
     source: str = "corpus"
+    # The whole stored chunk, not the clipped window in `text`. The prompt budget
+    # is why a passage is 450 characters; it is not a reason to hide the rest of
+    # the subsection from the reader who is checking the quote.
+    chunk_text: str | None = None
 
 
 @dataclass(frozen=True)
@@ -314,6 +318,7 @@ def _hit(conn: sqlite3.Connection, chunk_id: str, *, score: float, cosine: float
         char_start=row["char_start"] + offset,
         char_end=row["char_start"] + end,
         text=row["text"][offset:end],
+        chunk_text=row["text"],
         score=round(score, 4),
         cosine=round(cosine, 4),
         bm25=round(bm25, 3) if bm25 is not None else None,

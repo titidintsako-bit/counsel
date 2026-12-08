@@ -309,6 +309,11 @@ class Answer:
     prompt_chars: int = 0
     elapsed_s: float = 0.0
     model_raw: str = ""
+    # Why an abstain happened: the best candidate the floor rejected. Without it
+    # "no passage answers this" is indistinguishable from "retrieval is broken",
+    # which is exactly the doubt a bare refusal invites.
+    nearest: Hit | None = None
+    floor: float | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -316,18 +321,9 @@ class Answer:
             "answer": self.answer,
             "reason": self.reason,
             "citations": [asdict(c) for c in self.citations],
-            "passages": [
-                {
-                    "chunk_id": h.chunk_id,
-                    "source": h.source,
-                    "citation": h.citation,
-                    "section": h.section,
-                    "subsection": h.subsection,
-                    "text": h.text,
-                    "cosine": h.cosine,
-                }
-                for h in self.passages
-            ],
+            "passages": [brief(h) for h in self.passages],
+            "nearest": brief(self.nearest) if self.nearest is not None else None,
+            "floor": self.floor,
             "prompt_chars": self.prompt_chars,
             "elapsed_s": self.elapsed_s,
         }
@@ -338,6 +334,20 @@ def where(hit: Hit) -> str:
     if hit.section is None:
         return hit.citation
     return f"s {hit.section}" + (f"({hit.subsection})" if hit.subsection else "")
+
+
+def brief(hit: Hit) -> dict[str, Any]:
+    """A passage as the client sees it: the clipped prompt window, and the rest."""
+    return {
+        "chunk_id": hit.chunk_id,
+        "source": hit.source,
+        "citation": hit.citation,
+        "section": hit.section,
+        "subsection": hit.subsection,
+        "text": hit.text,
+        "full_text": hit.chunk_text or hit.text,
+        "cosine": hit.cosine,
+    }
 
 
 def build_prompt(question: str, hits: list[Hit]) -> tuple[str, list[Hit]]:
@@ -441,7 +451,8 @@ def splice(source: str, quote: str) -> tuple[int, int, str] | None:
 
 
 def abstain(reason: str, *, passages: tuple[Hit, ...] = (), prompt_chars: int = 0,
-            elapsed_s: float = 0.0, model_raw: str = "") -> Answer:
+            elapsed_s: float = 0.0, model_raw: str = "",
+            nearest: Hit | None = None, floor: float | None = None) -> Answer:
     detail = ABSTAIN_TEXT.get(reason, ABSTAIN_NOTE)
     return Answer(
         status="abstain",
@@ -451,7 +462,30 @@ def abstain(reason: str, *, passages: tuple[Hit, ...] = (), prompt_chars: int = 
         prompt_chars=prompt_chars,
         elapsed_s=elapsed_s,
         model_raw=model_raw,
+        nearest=nearest,
+        floor=floor,
     )
+
+
+def nearest_below_floor(conn: sqlite3.Connection, question: str,
+                        embedder: Embedder | None, *,
+                        matter: sqlite3.Connection | None = None,
+                        max_chars: int = MAX_PASSAGE_CHARS) -> Hit | None:
+    """The best candidate the relevance floor rejected, for explaining an abstain.
+
+    The same retrieval runs again with the floor at zero and keeps the top hit.
+    It cannot admit anything: the caller only reports this passage, it never
+    offers it as an answer. Costs one embedding call (~50 ms warm), and only on
+    an abstain.
+    """
+    if embedder is None:
+        return None
+    try:
+        hits = retrieve_sources(conn, question, embedder, matter=matter, top_k=1,
+                                min_cosine=0.0, max_chars=max_chars)
+    except Exception:  # noqa: BLE001 - an explanation must never fail the request
+        return None
+    return hits[0] if hits else None
 
 
 def retrieve_sources(conn: sqlite3.Connection, question: str,
@@ -527,14 +561,21 @@ def ask(conn: sqlite3.Connection, question: str, embedder: Embedder | None,
                             min_rerank=min_rerank, rerank_order=rerank_order,
                             max_chars=max_chars)
     if not hits:
-        return abstain("no-passages", elapsed_s=round(time.monotonic() - started, 2))
+        return abstain(
+            "no-passages",
+            nearest=nearest_below_floor(conn, question, embedder, matter=matter,
+                                        max_chars=max_chars),
+            floor=min_cosine,
+            elapsed_s=round(time.monotonic() - started, 2),
+        )
 
     # Judge each passage: does it truly answer the question?
     if client is not None:
         hits = [h for h in hits if judge_passage(question, h, client)][:3]
 
     if not hits:
-        return abstain("no-passages", elapsed_s=round(time.monotonic() - started, 2))
+        return abstain("no-passages", floor=min_cosine,
+                       elapsed_s=round(time.monotonic() - started, 2))
 
     prompt, used = build_prompt(question, hits)
     raw = strip_reasoning(locate_quote(prompt))

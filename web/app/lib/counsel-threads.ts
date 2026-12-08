@@ -22,10 +22,13 @@ export type Citation = {
 
 export type Passage = {
   chunk_id: string;
+  source: string;
   citation: string;
   section: string;
   subsection: string | null;
+  /** The window shown to the model (`text`) and the whole chunk it came from. */
   text: string;
+  full_text: string;
   cosine: number;
 };
 
@@ -35,6 +38,9 @@ export type AskResult = {
   reason: string | null;
   citations: Citation[];
   passages: Passage[];
+  /** On an abstain: the best candidate the relevance floor rejected. */
+  nearest: Passage | null;
+  floor: number | null;
   prompt_chars: number;
   elapsed_s: number;
 };
