@@ -34,7 +34,7 @@ make ask Q="what rights does a detained person have to a lawyer"
 An answer card carries the stored quote, its citation, how the phrase was verified,
 the byte offsets into the source, the chunk id, the prompt size and the latency.
 The second question is out of scope, so it abstains rather than answer from
-memory. A 40-second recording of that run is
+memory. A 30-second recording of that run is
 [docs/media/counsel-demo.mp4](docs/media/counsel-demo.mp4).
 
 The design goal is **cite, or abstain**: statutory text should be retrieved and sliced byte-exact from the ingested source and verified, never generated. See `docs/ARCHITECTURE.md` for the full plan and the measurements behind it (many of those pieces are not yet wired in).
