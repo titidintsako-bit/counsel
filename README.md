@@ -43,7 +43,7 @@ recording of that run is [docs/media/counsel-demo.mp4](docs/media/counsel-demo.m
 Client material goes one step further in: create a matter under a passphrase, add
 a PDF, and the answer cites the client document instead of the statute
 (`source: matter`, chunk `doc-…:p2`) while public law stays searchable in the
-same turn. A 29-second recording of that flow, from an empty panel to the quoted
+same turn. A 31-second recording of that flow, from an empty panel to the quoted
 clause, is [docs/media/matter-demo.mp4](docs/media/matter-demo.mp4).
 
 The design goal is **cite, or abstain**: statutory text should be retrieved and sliced byte-exact from the ingested source and verified, never generated. See `docs/ARCHITECTURE.md` for the full plan and the measurements behind it (many of those pieces are not yet wired in).
@@ -378,7 +378,9 @@ byte-exact, and `char_start`/`char_end` still slice the ingested text.
 `pdf` replaces `text`: the body carries base64, the server decodes it in
 memory, and `pdftotext` reads stdin and writes stdout (`- -`), so neither the
 PDF nor its extracted text is ever written to a temporary file before the
-matter database is sealed. Invalid base64, a PDF over 25 MiB, or one with no
+matter database is sealed. A document's title is its filename without the
+`.pdf` suffix (or an explicit `title` in the body): the title is what a quote
+is cited to, so `Lease, 12 June 2026.pdf` is cited as `Lease, 12 June 2026`. Invalid base64, a PDF over 25 MiB, or one with no
 extractable text is a `400`.
 
 **Encryption decision.** The matter database is never written to disk as
