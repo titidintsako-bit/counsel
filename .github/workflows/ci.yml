@@ -46,5 +46,10 @@ jobs:
           cache: pnpm
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
+      # `.generated/actions-registry.ts` and `.react-router/types/` are gitignored
+      # outputs the Vite plugins write on dev/build, so a fresh clone has neither
+      # and `tsc` fails on their imports. typegen writes both in a couple of
+      # seconds; it is enough, and a full production build is not needed here.
+      - run: pnpm exec react-router typegen
       - run: pnpm exec tsc --noEmit
       - run: pnpm test
