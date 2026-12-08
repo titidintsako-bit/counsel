@@ -38,6 +38,14 @@ quote was cut from. The second question is out of scope, so it abstains rather
 than answer from memory, and says which passage came closest. A 33-second
 recording of that run is [docs/media/counsel-demo.mp4](docs/media/counsel-demo.mp4).
 
+![A client matter answering from a PDF lease: the passphrase is held for the tab, the matter holds one document, and the verified quote is cited to the lease rather than to the Constitution](docs/media/matter-answer.png)
+
+Client material goes one step further in: create a matter under a passphrase, add
+a PDF, and the answer cites the client document instead of the statute
+(`source: matter`, chunk `doc-…:p2`) while public law stays searchable in the
+same turn. A 29-second recording of that flow, from an empty panel to the quoted
+clause, is [docs/media/matter-demo.mp4](docs/media/matter-demo.mp4).
+
 The design goal is **cite, or abstain**: statutory text should be retrieved and sliced byte-exact from the ingested source and verified, never generated. See `docs/ARCHITECTURE.md` for the full plan and the measurements behind it (many of those pieces are not yet wired in).
 
 ## Layout
