@@ -1,8 +1,33 @@
 # Counsel
 
+[![CI](https://github.com/titidintsako-bit/counsel/actions/workflows/ci.yml/badge.svg)](https://github.com/titidintsako-bit/counsel/actions/workflows/ci.yml)
+
 An offline legal research assistant for South African practitioners. Everything
 runs on one machine: no cloud model, no API key, no telemetry, no client data
 leaving the laptop.
+
+**At a glance.** A local-only RAG pipeline over the South African Constitution
+(685 chunks, `qwen3:4b` + `nomic-embed-text` on CPU) that either returns a
+byte-exact quote from the statute or abstains.
+
+- **It cites or refuses, it does not write.** The model returns a passage id and
+a copied phrase; the server rejects an id it was not shown, verifies the phrase,
+and returns the stored bytes between the matched offsets. An invented section,
+an unverifiable phrase or an empty retrieval becomes an abstain with a reason.
+- **Measured end to end, not just retrieval.** Over 87 golden questions the
+pipeline gives the correct citation 66.7% of the time, a wrong one 25.8%, and
+refuses 76.2% of the unanswerable ones — every rate with a bootstrap interval.
+See [the ask-level table](#answer-evaluation-what-the-pipeline-actually-returns)
+for what the failures actually are.
+- **Built by measuring, including the failures.** The cross-encoder reranker, the
+LLM passage judge and a weak-match recall band are all wired and off by
+default, because each was measured and lost; their numbers are in this README.
+
+```bash
+make venv && make ingest && make embed   # corpus -> chunks -> vectors (local model)
+make test                                # 127 tests, no model required
+make ask Q="what rights does a detained person have to a lawyer"
+```
 
 The design goal is **cite, or abstain**: statutory text should be retrieved and sliced byte-exact from the ingested source and verified, never generated. See `docs/ARCHITECTURE.md` for the full plan and the measurements behind it (many of those pieces are not yet wired in).
 
