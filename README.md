@@ -550,5 +550,11 @@ The following are planned, not present in the code:
   rotation would decrypt and re-seal under a new key, which the envelope format
   already supports.
 
+## Licence
+
+MIT for the code in this repository. The South African government corpus under
+`corpus/` is not covered by that licence; its provenance is in
+`corpus/manifest.csv` and the distinction is recorded in [NOTICE](NOTICE).
+
 **Not legal advice.** Output is a draft for attorney review; every citation is
 verifiable against the source text.

@@ -1,0 +1,11 @@
+Counsel
+Copyright (c) 2026 Ntsako Titidi
+
+The MIT licence in LICENSE covers the code in this repository.
+
+It does not cover the source document under corpus/, which is a South African
+government publication reproduced for use as retrieval corpus. Its provenance,
+source URL and extracted text are recorded in corpus/manifest.csv. Anyone
+redistributing this repository should keep that distinction.
+
+The corpus text is not legal advice, and neither is any output of this software.
